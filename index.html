@@ -1,18 +1,962 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="刘彦成的个人学术主页与 AI 作品档案，关注 AI 作品、传播研究、数据新闻、视觉叙事、法律与技术。"
-    />
-    <meta name="theme-color" content="#fbf7ed" />
-    <title>刘彦成 Ryan Liu｜AI Works & Research</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+<meta name="description" content="刘彦成的个人学术主页与 AI 作品档案，关注 AI 作品、传播研究、数据新闻、视觉叙事、法律与技术。" />
+<meta name="theme-color" content="#fbf7ed" />
+<title>刘彦成 Ryan Liu｜AI Works & Research</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+@font-face{font-family:'RyanGill';src:url('https://heyewuyue2025.github.io/fonts/gill-sans-regular.ttf') format('truetype')}
+@font-face{font-family:'RyanSumei';src:url('https://heyewuyue2025.github.io/fonts/laolao-sumei.ttf') format('truetype');font-weight:400 700}
+@font-face{font-family:'RyanRuishou';src:url('https://heyewuyue2025.github.io/fonts/hanyi-ruishou.ttf') format('truetype');font-weight:400 700}
+
+:root{
+  --paper:#f2e9d4;
+  --paper-deep:#e7d9bc;
+  --kraft:#cdb58a;
+  --ink:#1a1812;
+  --ink-soft:#4a4538;
+  --news:#6f6a5c;
+  --teal:#0f5b56;
+  --rust:#a34a32;
+  --blue:#315d92;
+  --pink:#d96a92;
+  --sans:'RyanGill','RyanSumei','Noto Sans SC',sans-serif;
+  --serif:'RyanSumei','Noto Serif SC',serif;
+  --display:'RyanRuishou','Noto Serif SC',serif;
+  --script:'Cormorant Garamond',Georgia,serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  color:var(--ink);
+  font-family:var(--sans);
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(255,250,235,.7), transparent 60%),
+    var(--paper);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+/* 全局扫描灰尘颗粒（轻） */
+body::after{
+  content:'';position:fixed;inset:0;z-index:99;pointer-events:none;opacity:.32;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.06 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+a{color:var(--blue);text-decoration:none;transition:color .2s ease}
+.contact a:hover,.footer .mail:hover{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+.wrap{width:min(1200px,calc(100% - 48px));margin:0 auto;position:relative;z-index:2}
+
+/* ============ 顶部刊头：剪字 masthead ============ */
+.masthead{
+  position:sticky;top:0;z-index:50;margin-top:14px;
+  background:#f2e9d4;
+  border:1.5px solid var(--ink);
+  box-shadow:4px 4px 0 rgba(26,24,18,.85);
+}
+.mast-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 22px}
+.wordmark{display:flex;align-items:baseline;gap:2px;font-family:var(--display);font-weight:900;color:var(--ink)}
+.wordmark span{display:inline-block;line-height:1}
+.wm1{font-family:var(--script);font-weight:700;font-size:34px;font-style:italic;transform:rotate(-3deg);color:var(--teal)}
+.wm2{font-family:var(--script);font-style:italic;font-weight:700;font-size:34px;transform:rotate(2deg);color:var(--teal)}
+nav{display:flex;gap:6px 20px;flex-wrap:wrap;justify-content:flex-end}
+nav a{font-family:var(--sans);font-size:14.5px;font-weight:500;letter-spacing:.055em;color:var(--ink);padding:2px 2px;position:relative;white-space:nowrap;transition:color .2s ease}
+nav a:hover{color:var(--rust);text-decoration:none}
+nav a::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--rust);
+  transform:rotate(-1.5deg) scaleX(0);transform-origin:left center;transition:transform .28s cubic-bezier(.2,.76,.28,1)}
+nav a:hover::after{transform:rotate(-1.5deg) scaleX(1)}
+/* ============ 通用纸张/胶带/图章 ============ */
+.sheet{position:relative;background:linear-gradient(180deg,#f8f1df,#f1e7d0);box-shadow:0 14px 30px rgba(52,42,24,.22),0 2px 0 rgba(255,255,255,.6) inset}
+.tape{position:absolute;width:118px;height:34px;background:linear-gradient(100deg,rgba(222,196,140,.62),rgba(236,216,168,.5));
+  border-left:1px dashed rgba(120,96,50,.25);border-right:1px dashed rgba(120,96,50,.25);
+  box-shadow:0 2px 5px rgba(60,45,20,.18);backdrop-filter:blur(1px);z-index:5}
+.tape::before,.tape::after{content:'';position:absolute;top:0;width:100%;height:100%;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 3px,transparent 3px 7px)}
+.stamp{display:inline-block;font-family:var(--mono);font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  border:2.5px solid currentColor;padding:5px 12px;border-radius:3px;transform:rotate(-4deg);
+  opacity:.9;position:relative;filter:contrast(1.05) url(#inkRough)}
+.stamp::before{content:'';position:absolute;inset:2px;border:1px solid currentColor;border-radius:2px;opacity:.7}
+.tag{font-family:var(--mono);font-size:12px;border:1.5px solid var(--ink);padding:3px 9px;background:rgba(255,252,242,.55);transform:rotate(-1deg);display:inline-block;box-shadow:2px 2px 0 rgba(26,24,18,.8)}
+.tag:nth-child(even){transform:rotate(1.2deg)}
+.redpen{background:linear-gradient(transparent 60%,rgba(163,74,50,.30) 60% 92%,transparent 92%);padding:0 2px}
+.tealpen{background:linear-gradient(transparent 58%,rgba(15,91,86,.22) 58% 92%,transparent 92%);padding:0 2px}
+
+/* 撕边（不规则顶/底） */
+.tear-top{clip-path:polygon(0 6%,3% 1%,8% 5%,14% 0,22% 4%,30% 1%,39% 5%,47% 0,56% 4%,64% 1%,73% 5%,82% 0,90% 4%,96% 1%,100% 5%,100% 100%,0 100%)}
+.tear-both{clip-path:polygon(0 5%,4% 0,10% 4%,18% 1%,26% 5%,34% 0,44% 4%,53% 1%,62% 5%,71% 0,80% 4%,89% 1%,96% 5%,100% 1%,100% 95%,96% 100%,90% 96%,82% 99%,73% 95%,64% 99%,55% 95%,46% 100%,37% 96%,28% 99%,19% 95%,11% 100%,4% 96%,0 99%)}
+
+/* 报纸栏纹理 */
+.news-lines{background-image:repeating-linear-gradient(0deg,rgba(60,55,45,.34) 0 1.5px,transparent 1.5px 7px);background-size:100% 7px}
+
+/* ============ HERO ============ */
+.hero{display:grid;grid-template-columns:300px 1fr;gap:44px;padding:52px 0 8px;align-items:start}
+.profile{position:sticky;top:100px}
+.portrait-card{position:relative;width:206px;margin:0 auto 14px;transform:rotate(-1.6deg)}
+.portrait-card .tape.t1{top:-16px;left:26px;transform:rotate(-8deg)}
+.portrait-card .tape.t2{top:-12px;right:18px;transform:rotate(7deg);width:96px}
+.photo-mat{background:#fffdf6;padding:12px 12px 16px;box-shadow:0 20px 34px rgba(47,39,27,.30),0 2px 0 #fff inset;position:relative}
+.photo-mat img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:contrast(1.04) saturate(1.03)}
+.name-tiles{display:flex;gap:8px;justify-content:center;margin:10px 0 4px}
+.name-tiles span{font-family:var(--serif);font-size:31px;font-weight:700;background:var(--paper-deep);
+  border:1.5px solid var(--ink);padding:2px 10px;box-shadow:3px 3px 0 rgba(26,24,18,.85);line-height:1.1;color:var(--ink)}
+.roman{text-align:center;font-family:var(--script);font-size:22px;font-weight:700;color:var(--ink-soft);letter-spacing:.06em}
+.identity{text-align:center;margin-top:6px;font-weight:700;font-size:15px}
+.manifesto{text-align:center;font-family:var(--display);font-size:15px;color:var(--teal);margin-top:3px;white-space:nowrap}
+.contact{margin-top:10px;display:grid;gap:8px}
+.contact .row{border-top:1.5px solid var(--ink);padding-top:7px}
+.contact .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--rust)}
+.contact .v{font-size:14px;margin-top:2px}
+.socials{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.socials a{font-family:var(--sans);font-size:12.5px;letter-spacing:.03em;border:1.5px solid var(--ink);padding:5px 12px;background:rgba(255,252,242,.6);box-shadow:2.5px 2.5px 0 rgba(26,24,18,.8);transition:transform .15s}
+.socials a:hover{transform:translate(-1px,-2px) rotate(-1deg);color:var(--rust)}
+
+.hero-main{position:relative}
+.bio-wrap{position:relative}
+.bio-card{padding:46px 38px 26px}
+.bio-card .tape.b1{top:-17px;left:60px;transform:rotate(-4deg)}
+.bio-card .tape.b2{bottom:-16px;left:120px;transform:rotate(5deg);width:140px}
+.bio-card p{font-size:17px;margin-bottom:13px;color:#26231a}
+.bio-card p:last-child{margin-bottom:0}
+.margin-note{margin:16px 6px 2px auto;width:236px;text-align:right;font-family:var(--script);font-style:italic;font-size:20px;line-height:1.28;color:var(--rust);transform:rotate(-2deg);transform-origin:right bottom}
+.margin-note .arrow{display:inline-block;font-family:var(--sans);font-style:normal;font-size:22px;margin-left:6px;transition:transform .25s cubic-bezier(.2,.76,.28,1)}
+.bio-card:hover .margin-note .arrow{transform:translate(-4px,-4px)}
+.bluepen{background:linear-gradient(transparent 58%,rgba(49,93,146,.26) 58% 92%,transparent 92%);padding:0 2px}
+/* 横线笔记本纸 + 左侧装订孔（学术档案） */
+.ruled{background-image:
+  repeating-linear-gradient(0deg, transparent 0 33px, rgba(49,93,146,.13) 33px 34px),
+  linear-gradient(180deg,#f8f1df,#f1e7d0);}
+.ruled::before{content:'';position:absolute;left:13px;top:18px;bottom:18px;width:16px;z-index:2;
+  background-image:radial-gradient(circle at 8px 12px, rgba(90,78,58,.30) 0 5px, rgba(90,78,58,.10) 5.5px 7px, transparent 7.5px);
+  background-size:16px 46px;background-repeat:repeat-y;
+  border-right:1px dashed rgba(90,78,58,.22);}
+.ruled .bio-card p,.ruled p{padding-left:14px}
+.keywords{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px;padding-left:14px}
+
+/* ============ 章节标题：剪字 ============ */
+.section{padding:38px 0;position:relative;scroll-margin-top:96px}
+#ai-works{padding-top:18px;padding-bottom:18px}
+#ai-works .folder:last-child{margin-bottom:0}
+#publications{padding-top:20px;padding-bottom:18px}
+#news{padding-top:18px}
+.sec-head{display:flex;align-items:flex-end;gap:22px;margin-bottom:22px;position:relative}
+.sec-title{display:flex;gap:6px;font-family:var(--display);font-weight:900;font-size:48px;line-height:1}
+.sec-title span{display:inline-block;background:#fbf5e6;border:2px solid var(--ink);padding:6px 14px 10px;box-shadow:4px 4px 0 rgba(26,24,18,.85);
+  text-shadow:2px 1px 0 rgba(15,91,86,.16),-1px -1px 0 rgba(163,74,50,.12)}
+.sec-title span:nth-child(1){transform:rotate(-2.4deg);font-family:var(--script);font-style:italic;font-size:48px;color:var(--teal);padding:6px 16px}
+.sec-title span:nth-child(2){transform:rotate(1.6deg)}
+#publications .sec-title span:nth-child(2),
+#news .sec-title span:nth-child(2),
+#personal .sec-title span:nth-child(2){color:var(--teal)}
+.sec-title span:nth-child(3){transform:rotate(-1.2deg)}
+.sec-side{margin-left:auto;margin-bottom:6px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.sec-stamp{color:var(--rust);font-size:13px}
+.barcode{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.barcode i{display:block;width:108px;height:24px;opacity:.8;transform:rotate(.8deg);
+  background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 9px)}
+.barcode span{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--ink-soft)}
+
+/* ============ AI Works：档案夹 ============ */
+.folder{position:relative;margin-bottom:34px}
+.folder-tab{display:inline-flex;align-items:center;gap:10px;background:var(--kraft);border:1.5px solid var(--ink);
+  border-bottom:none;padding:8px 22px 6px;font-family:var(--mono);font-size:13px;font-weight:600;transform:rotate(-1deg);transform-origin:left bottom;z-index:2}
+.folder-tab b{background:var(--ink);color:var(--paper);padding:1px 8px}
+.folder-body{padding:30px 40px 28px;display:grid;grid-template-columns:384px 1fr;gap:38px;align-items:center}
+.work-shot{position:relative;transform:rotate(-1.6deg);transition:transform .4s cubic-bezier(.2,.76,.28,1)}
+.folder:nth-of-type(even) .work-shot{transform:rotate(1.4deg)}
+.work-shot .polaroid{position:relative;background:#fffdf6;padding:12px 12px 50px;box-shadow:0 16px 30px rgba(47,39,27,.26),0 2px 0 #fff inset;
+  transition:transform .4s cubic-bezier(.2,.76,.28,1),box-shadow .4s ease}
+.work-shot img{width:100%;height:auto;display:block;position:relative;z-index:0;cursor:zoom-in;border-radius:2px}
+.work-shot figcaption{position:absolute;bottom:15px;left:0;right:0;text-align:center;font-family:var(--script);font-style:italic;font-size:18px;color:var(--ink-soft);z-index:2}
+.zoom-hint{position:absolute;right:14px;bottom:52px;z-index:3;font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+  background:var(--ink);color:var(--paper);padding:5px 9px;opacity:0;transform:translateY(5px);
+  transition:opacity .25s ease,transform .25s cubic-bezier(.2,.76,.28,1);pointer-events:none}
+.polaroid:hover .zoom-hint{opacity:.92;transform:translateY(0)}
+@media (hover:none){.zoom-hint{opacity:.85;transform:none}}
+.work-shot .tape{top:-15px;left:50%;margin-left:-55px;transform:rotate(-3deg)}
+.staple{position:absolute;top:8px;right:16px;width:26px;height:11px;z-index:3;
+  border:2.5px solid #8f8a7e;border-bottom:0;border-radius:4px 4px 0 0;transform:rotate(7deg);
+  box-shadow:0 1px 1px rgba(0,0,0,.25)}
+.folder h3{font-family:var(--display);font-size:27px;line-height:1.25;margin:4px 0 12px}
+.folder .meta{font-family:var(--mono);font-size:12px;color:var(--ink-soft);letter-spacing:.06em;margin-bottom:14px}
+.folder p{font-size:15.5px;margin-bottom:12px;color:#2c291f}
+.folder .proc{border-left:3px solid var(--teal);padding-left:14px;margin:10px 0;font-size:14.5px;color:#33302a}
+.folder .proc b{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--teal)}
+.tech{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.gh-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;border:1.5px solid var(--ink);
+  padding:9px 16px;background:rgba(255,252,242,.7);box-shadow:3px 3px 0 rgba(26,24,18,.85);transform:rotate(-.6deg)}
+.gh-link:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+.award-stamp{position:absolute;right:42px;top:30px;color:var(--rust);font-size:14px;z-index:6;transition:transform .35s cubic-bezier(.2,.76,.28,1)}
+.folder-body:hover .award-stamp{transform:rotate(-10deg) scale(1.06)}
+
+/* ============ Publications：档案卡片墙（九宫格 · 翻面） ============ */
+.pub-list{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 22px}
+.pub-list[data-n="1"]{grid-template-columns:minmax(0,760px);justify-content:center}
+.pub-list[data-n="2"],.pub-list[data-n="4"]{grid-template-columns:repeat(2,1fr)}
+.clipping{position:relative;display:flex;perspective:1800px;margin:0;
+  background:none;box-shadow:none;border:0;
+  transform:rotate(var(--tilt,-.45deg));
+  transition:transform .42s cubic-bezier(.2,.76,.28,1)}
+.clipping:nth-child(3n+1){--tilt:-.55deg}
+.clipping:nth-child(3n+2){--tilt:.4deg}
+.clipping:nth-child(3n){--tilt:-.18deg}
+.clip-inner{position:relative;flex:1;display:flex;transform-style:preserve-3d;
+  transition:transform .82s cubic-bezier(.22,.8,.24,1)}
+.clipping.flipped .clip-inner{transform:rotateY(180deg)}
+.clip-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  display:flex;flex-direction:column;border-radius:3px;overflow:hidden}
+.clip-front{position:relative;flex:1 1 auto;min-width:0;padding:20px 20px 16px;
+  background:linear-gradient(180deg,#fcf7ea,#f2e9d4);
+  border:1.5px solid rgba(26,24,18,.3);
+  box-shadow:0 12px 24px rgba(52,42,24,.16),0 2px 0 rgba(255,255,255,.65) inset}
+.clip-back{position:absolute;inset:0;transform:rotateY(180deg);padding:20px 20px 18px;
+  color:var(--paper);border:1.5px solid rgba(242,233,212,.34);
+  background:linear-gradient(165deg,#2e2a21,#1a1811 72%);
+  box-shadow:0 16px 32px rgba(20,17,10,.42)}
+.clip-head{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.clip-head .pno{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--ink-soft);font-weight:600}
+.clip-head .date{font-family:var(--mono);font-size:12.5px;color:var(--teal);font-weight:600}
+.clip-kind{align-self:flex-start;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+  border:1.5px solid var(--kc,var(--ink));color:var(--kc,var(--ink));
+  padding:3px 9px;transform:rotate(-1.6deg);background:rgba(255,252,242,.6);white-space:nowrap;margin-bottom:14px}
+.kind-Conference{--kc:var(--rust)}
+.kind-Journal{--kc:var(--teal)}
+.kind-Report{--kc:var(--blue)}
+.kind-Translation{--kc:#8a6a2f}
+.kind-Essay{--kc:#5d6b3a}
+.clip-front h4{font-family:var(--serif);font-size:17.5px;font-weight:700;line-height:1.5;margin:0 0 14px;color:var(--ink)}
+.clip-front h4 a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(163,74,50,.35);
+  transition:color .2s ease,border-color .2s ease}
+.clip-front h4 a:hover{color:var(--rust);border-bottom-color:var(--rust)}
+.clip-rule{height:1px;margin:15px 0 10px;
+  background:repeating-linear-gradient(90deg,rgba(26,24,18,.38) 0 7px,transparent 7px 13px)}
+.clip-venue{font-size:12.5px;line-height:1.55;color:var(--ink-soft)}
+.clip-note{display:block;margin-top:5px;font-size:11.5px;font-style:italic;color:var(--ink-soft)}
+.award-ring{position:absolute;right:15px;top:14px;width:74px;height:74px;z-index:3;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--mono);font-size:9.5px;line-height:1.4;letter-spacing:.05em;color:var(--rust);
+  border:2.5px solid var(--rust);
+  border-radius:52% 48% 46% 54%/58% 44% 56% 42%;
+  background:rgba(252,247,234,.42);transform:rotate(-7deg);opacity:.95;pointer-events:none}
+.award-ring::before{display:none}
+.clipping.has-award .clip-head{padding-right:82px}
+.clipping.has-award .clip-kind{margin-top:2px}
+.clipping.has-award .clip-front h4{padding-right:78px}
+
+/* 背面：深色档案底 */
+.back-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:#c9a86a;margin-bottom:12px}
+.clip-back h4{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.55;
+  color:#f6efdd;margin:0 0 12px}
+.back-venue{font-size:12px;line-height:1.55;color:rgba(242,233,212,.78)}
+.back-note{display:block;margin-top:5px;font-size:11.5px;font-style:italic;color:#c9a86a}
+.back-spacer{flex:1;min-height:12px}
+.clip-open{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-decoration:none;
+  color:var(--paper);border:1.5px solid rgba(242,233,212,.75);
+  padding:9px 16px;background:rgba(242,233,212,.08);
+  transition:background .22s ease,color .22s ease,transform .22s cubic-bezier(.2,.76,.28,1)}
+.clip-open:hover{background:var(--paper);color:var(--ink);transform:translate(-1px,-2px)}
+.clip-open.is-off{border-style:dashed;border-color:rgba(242,233,212,.4);opacity:.72;cursor:default}
+.clip-open.is-off:hover{background:transparent;color:var(--paper);transform:none}
+#pubExpand{margin-top:24px}
+.filter-row{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.filter-row button{font-family:var(--mono);font-size:13px;border:1.5px solid var(--ink);background:transparent;padding:7px 16px;cursor:pointer;box-shadow:2.5px 2.5px 0 rgba(26,24,18,.8)}
+.filter-row button:hover{transform:translate(-1px,-1px);color:var(--rust)}
+.filter-row button.on{background:var(--ink);color:var(--paper)}
+.text-button{font-family:var(--mono);font-size:13px;border:1.5px solid var(--ink);background:rgba(255,252,242,.7);
+  padding:9px 18px;box-shadow:3px 3px 0 rgba(26,24,18,.85);transform:rotate(-.5deg);cursor:pointer;margin-top:10px}
+.text-button:hover{background:var(--ink);color:var(--paper)}
+
+/* ============ Now：索引卡 ============ */
+.now-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.index-card{position:relative;padding:24px 22px 22px}
+.index-card .tape{top:-15px;left:50%;margin-left:-50px;width:100px;transform:rotate(-2deg)}
+.index-card .no{font-family:var(--mono);font-size:12px;color:var(--rust);letter-spacing:.2em}
+.index-card h4{font-family:var(--display);font-size:21px;line-height:1.3;margin:12px 0 10px}
+.index-card p{font-size:14px;color:#33302a}
+.paperclip{position:absolute;top:-14px;right:46px;width:26px;height:54px;border:2.5px solid #9a958a;border-radius:14px;
+  transform:rotate(18deg);border-top-color:transparent;z-index:6}
+.paperclip::after{content:'';position:absolute;left:5px;top:8px;width:11px;height:34px;border:2px solid #9a958a;border-radius:10px;border-bottom-color:transparent}
+.dogear{position:absolute;right:0;top:0;width:27px;height:27px;z-index:5;
+  background:linear-gradient(225deg,var(--paper-deep) 0 50%,transparent 50%);
+  box-shadow:-2px 2px 4px rgba(52,42,24,.22)}
+
+/* ============ Personal：碎片墙 ============ */
+.personal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative}
+.fragment{position:relative;padding:22px 20px;transform:rotate(var(--r,-1deg))}
+.fragment:nth-child(2){transform:rotate(1.2deg)}
+.fragment:nth-child(3){transform:rotate(-1.6deg)}
+.fragment:nth-child(4){transform:rotate(.8deg)}
+.fragment h4{font-size:18px;margin-bottom:10px;font-family:var(--display)}
+.fragment p{font-size:13.5px;color:#33302a}
+.race-bib{font-family:var(--mono);background:#fbf6e8;border:2px solid var(--ink);padding:2px 10px;display:inline-block;transform:rotate(-3deg);font-weight:600;margin:4px 0}
+
+/* ============ 页脚 ============ */
+.footer{margin-top:54px;padding:36px 0 44px;border-top:2px solid var(--ink);position:relative}
+.footer .big{font-family:var(--script);font-style:italic;font-size:clamp(30px,4.4vw,44px);color:var(--teal);line-height:1.25;max-width:940px}
+.footer-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:16px}
+.footer p{font-size:14px;color:var(--ink-soft);max-width:560px}
+.closing-quote{max-width:860px}
+.closing-quote .zh{display:block;font-family:var(--serif);font-size:16.5px;line-height:1.85;color:var(--ink)}
+
+/* ============ 交互层：跟随鼠标的纸灯 + 纸张轻抬（仅精确指针） ============ */
+.spot{--mx:50%;--my:28%}
+.spot::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;border-radius:inherit;
+  background:
+    radial-gradient(440px circle at var(--mx) var(--my),
+      rgba(255,251,238,.96) 0%, rgba(255,243,216,.52) 44%, rgba(255,240,208,.14) 68%, transparent 80%),
+    radial-gradient(135% 135% at var(--mx) var(--my), transparent 56%, rgba(110,86,46,.16) 100%);
+  opacity:0;transition:opacity .3s ease-out}
+.spot:hover::after{opacity:1}
+.spot > *:not(.tape):not(.stamp):not(.award-stamp):not(.award-ring):not(.paperclip):not(.dogear):not(.staple):not(figcaption):not(.zoom-hint){position:relative;z-index:1}
+/* 照片上的光压在图片之上，用柔光混合避免盖住画面 */
+.polaroid.spot::after{z-index:2;mix-blend-mode:soft-light;
+  background:radial-gradient(300px circle at var(--mx) var(--my),
+    rgba(255,252,244,.95) 0%, rgba(255,246,228,.35) 46%, transparent 74%)}
+
+@media (hover:hover) and (pointer:fine){
+  .clipping:hover{transform:rotate(0deg) translateY(-6px)}
+  .clipping:hover .clip-inner{transform:rotateY(180deg)}
+  .clipping:hover .clip-front{box-shadow:0 26px 42px rgba(52,42,24,.26),0 2px 0 rgba(255,255,255,.65) inset}
+  .index-card{transition:transform .35s cubic-bezier(.2,.76,.28,1),box-shadow .35s ease}
+  .index-card:hover{transform:translateY(-5px);box-shadow:0 24px 38px rgba(52,42,24,.24),0 2px 0 rgba(255,255,255,.6) inset}
+  .fragment{transition:transform .35s cubic-bezier(.2,.76,.28,1),box-shadow .35s ease}
+  .fragment:hover{transform:rotate(0deg) translateY(-5px) scale(1.015);
+    box-shadow:0 22px 34px rgba(52,42,24,.22),0 2px 0 rgba(255,255,255,.6) inset}
+  .portrait-card{transition:transform .4s cubic-bezier(.2,.76,.28,1)}
+  .portrait-card:hover{transform:rotate(0deg) translateY(-6px)}
+  .folder-body{transition:transform .35s cubic-bezier(.2,.76,.28,1),box-shadow .35s ease}
+  .folder-body:hover{transform:translateY(-3px);box-shadow:0 22px 42px rgba(52,42,24,.26),0 2px 0 rgba(255,255,255,.6) inset}
+  .folder-body:hover .work-shot{transform:rotate(0deg) translateY(-6px) scale(1.02)}
+  .folder-body:hover .polaroid{box-shadow:0 26px 42px rgba(47,39,27,.34),0 2px 0 #fff inset}
+
+  .tag{transition:transform .22s cubic-bezier(.2,.76,.28,1),box-shadow .22s ease,color .2s ease,background .2s ease}
+  .tag:hover{transform:rotate(0deg) translateY(-2px);box-shadow:3px 5px 0 rgba(26,24,18,.8);color:var(--rust)}
+  .gh-link,.text-button{transition:transform .22s cubic-bezier(.2,.76,.28,1),background .2s ease,color .2s ease,box-shadow .22s ease}
+  .gh-link:hover,.text-button:hover{transform:translate(-1px,-2px) rotate(0deg);box-shadow:4px 5px 0 rgba(26,24,18,.85)}
+  .gh-link:active,.text-button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(26,24,18,.85)}
+  .filter-row button{transition:transform .22s cubic-bezier(.2,.76,.28,1),color .2s ease,background .2s ease,box-shadow .22s ease}
+  .filter-row button:hover{transform:translate(-1px,-2px);box-shadow:3.5px 4px 0 rgba(26,24,18,.8)}
+  .filter-row button:active{transform:translate(1px,1px)}
+  .clip-front h4 a,.clip-open{transition:color .2s ease,border-color .2s ease,background .22s ease,transform .22s cubic-bezier(.2,.76,.28,1)}
+}
+
+/* ============ 作品图灯箱（看高清原图） ============ */
+.lightbox{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  padding:44px 44px 64px;background:rgba(24,22,16,.86);backdrop-filter:blur(4px);
+  visibility:hidden;opacity:0;transition:opacity .28s ease,visibility .28s ease}
+.lightbox.open{visibility:visible;opacity:1}
+.lightbox img{max-width:94vw;max-height:88vh;object-fit:contain;background:#fffdf6;
+  border:12px solid #fffdf6;box-shadow:0 34px 90px rgba(0,0,0,.6);
+  transform:scale(.96);transition:transform .32s cubic-bezier(.2,.76,.28,1)}
+.lightbox.open img{transform:scale(1)}
+.lightbox .lb-cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;
+  font-family:var(--script);font-style:italic;font-size:20px;color:#f4ecd8}
+.lightbox .lb-close{position:absolute;top:18px;right:24px;width:46px;height:46px;cursor:pointer;
+  background:transparent;border:2px solid rgba(244,236,216,.8);color:#f4ecd8;font-size:26px;line-height:1;
+  border-radius:50%;transition:transform .2s ease,background .2s ease}
+.lightbox .lb-close:hover{background:rgba(244,236,216,.16);transform:rotate(90deg)}
+@media (max-width:960px){.lightbox{padding:24px 16px 56px}.lightbox img{border-width:7px}.lightbox .lb-cap{font-size:17px}}
+
+@media (prefers-reduced-motion:reduce){
+  .spot::after{transition:none}
+  .lightbox,.lightbox img,.lightbox .lb-close,.zoom-hint{transition:none}
+  .clipping,.clip-inner,.index-card,.fragment,.portrait-card,.folder-body,.work-shot,.polaroid,.tag,.gh-link,.text-button,.filter-row button,nav a::after{transition:none!important}
+  .clipping:hover,.index-card:hover,.fragment:hover,.portrait-card:hover,.folder-body:hover,.folder-body:hover .work-shot,.tag:hover,.gh-link:hover,.text-button:hover,.filter-row button:hover{transform:none!important}
+  .clipping:hover .clip-inner{transform:rotateY(180deg)!important}
+}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;gap:36px}
+  .hero,.section{scroll-margin-top:150px}
+  .profile{position:static}
+  .portrait-card{width:230px}
+  .folder-body{grid-template-columns:1fr;align-items:start;gap:30px;padding:32px 26px 30px}
+  .work-shot{max-width:460px;width:100%;margin:0 auto}
+  .now-grid{grid-template-columns:1fr}
+  .personal-grid{grid-template-columns:1fr 1fr}
+  .sec-title{font-size:38px;flex-wrap:wrap;max-width:100%}
+  .sec-title span{padding:5px 12px 8px}
+  .sec-title span:nth-child(1){font-size:38px;padding:5px 12px}
+  .sec-head{flex-wrap:wrap;gap:14px}
+  .sec-side{margin-left:0;width:100%;flex-direction:row;justify-content:space-between;align-items:center}
+  .barcode{display:none}
+  .mast-inner{flex-direction:column;align-items:flex-start}
+  .pub-list{grid-template-columns:repeat(2,1fr);gap:24px 18px}
+  .award-stamp{position:static;justify-self:start;margin:12px 0 2px}
+  .ruled::before{display:none}
+  .ruled .bio-card p,.ruled p,.keywords{padding-left:0}
+}
+@media (max-width:600px){
+  .pub-list,.pub-list[data-n="1"],.pub-list[data-n="2"],.pub-list[data-n="4"]{grid-template-columns:1fr;gap:22px}
+  .personal-grid{grid-template-columns:1fr;gap:20px}
+  .hero,.section{scroll-margin-top:12px}
+  .hero{padding-top:30px}
+  .sec-title{font-size:34px;gap:4px;width:100%}
+  .sec-title span{padding:4px 8px 7px}
+  .sec-title span:nth-child(1){font-size:34px;padding:4px 8px}
+  .bio-card{padding:42px 22px 24px}
+  .folder-body{padding:26px 20px 24px;gap:24px}
+  .masthead{position:static;margin-top:18px;background:transparent;border:0;box-shadow:none}
+  .mast-inner{padding:0 4px;gap:0}
+  nav{display:none}
+  /* 手机端隐藏章节红色印章（发表卡内圆形奖项章保留） */
+  #ai-works .sec-side,#publications .sec-side,#news .sec-side{display:none}
+  #ai-works .award-stamp{display:none}
+  #ai-works .award-stamp[style*="blue"]{display:inline-block}
+  .award-ring{width:64px;height:64px;font-size:8.5px;right:12px;top:12px}
+  .clipping.has-award .clip-head{padding-right:70px}
+  .clipping.has-award .clip-front h4{padding-right:66px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="inkRough">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.5"/>
+  </filter>
+</svg>
+
+<div class="wrap">
+
+  <!-- 刊头 -->
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="wordmark">
+        <span class="wm1">Ryan's</span><span class="wm2">Field</span>
+      </div>
+      <nav>
+        <a href="#about">About Me</a>
+        <a href="#ai-works">AI Works</a>
+        <a href="#publications">Publications</a>
+        <a href="#news">Now / Focus</a>
+        <a href="#personal">Personal</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="about">
+    <aside class="profile">
+      <div class="portrait-card">
+        <div class="tape t1"></div>
+        <div class="photo-mat">
+          <img src="https://heyewuyue2025.github.io/avatar-liu-yancheng.png" alt="刘彦成" />
+        </div>
+      </div>
+      <div class="name-tiles"><span>刘</span><span>彦</span><span>成</span></div>
+      <div class="roman">Ryan Liu</div>
+      <p class="identity">实用主义 AI builder、社科学术KOL</p>
+      <p class="manifesto">社会的观察者，社会的研究者，社会的学生</p>
+      <div class="contact">
+        <div class="row"><div class="k">EMAIL</div><div class="v"><a href="mailto:heyewuyue2025@gmail.com">heyewuyue2025@gmail.com</a></div></div>
+        <div class="row"><div class="k">LOCATION</div><div class="v">上海 · 北京 · 天津</div></div>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/heyewuyue2025" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/polaris-925024367/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.xiaohongshu.com/user/profile/62f35127000000001f0053d3" target="_blank" rel="noopener">🍠小红书 ↗</a>
+      </div>
+    </aside>
+
+    <div class="hero-main">
+      <div class="bio-wrap">
+        <div class="tape b1"></div><div class="tape b2"></div>
+        <div class="sheet bio-card tear-top ruled">
+        <p>欢迎你访问我的网站！我是刘彦成，硕士在读于天津大学新媒体与传播学院，研究兴趣集中在<span class="tealpen">智能传播</span>、<span class="tealpen">社交机器人</span>、<span class="tealpen">人机关系</span>、<span class="tealpen">社会网络分析</span>、<span class="tealpen">媒介社会学</span>等方向。</p>
+        <p>在学术领域中，我关心以 <span class="bluepen">AI</span> 为代表的新技术如何进入普通人的日常生活与传播场景：它们如何改变我们获取知识、表达观点、判断信任与想象社会的方式；也关心技术与人在当下关系与主体性如何重塑，即人与平台、人与信息、人与技术之间新的关系图景。</p>
+        <p>在工作领域中，我目前在<span class="redpen">Seed-Product团队的战略分析岗位</span>实习，也曾就职于<span class="redpen">字节其他team、小红书、Z potentials及多家媒体单位</span>实习。参与AI与商业化广告业务的战略/商业分析、产品策略和用户/行业洞察相关工作。这些经历让我持续观察技术、内容与组织实践之间的连接，也推动我进一步探索 <span class="bluepen">AI</span> 如何进入真实的生产与协作过程。</p>
+        <p>除此以外，我也是一名<span class="redpen">实用主义 AI builder</span>和<span class="redpen">社科学术领域的KOL</span>。我尝试把学术研究、数据指标、AI 工具和内容叙事结合起来，做成可以被理解、被追问，也值得大家继续思考的作品。</p>
+        <p>这个网站记录我的研究、工作、写作、实验，以及一些生活中的碎片。</p>
+        <div class="keywords">
+          <span class="tag">AI Native</span><span class="tag">智能传播</span><span class="tag">社会网络分析</span><span class="tag">社交机器人</span><span class="tag">商业化广告</span><span class="tag">数据分析与可视化</span><span class="tag">产品策略</span>
+        </div>
+        <div class="margin-note">做一些有温度的事<span class="arrow">↖</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI WORKS -->
+  <section class="section" id="ai-works">
+    <div class="sec-head">
+      <div class="sec-title"><span>AI</span><span>作</span><span>品</span></div>
+      <div class="sec-side">
+        <div class="stamp sec-stamp">CASE FILES · 4</div>
+        <div class="barcode"><i></i><span>ARCH-2025-04</span></div>
+      </div>
+    </div>
+
+    <article class="folder">
+      <div class="folder-tab"><b>AI-1</b>AI 辅助科研工具 / SEM / 数据分析平台</div>
+      <div class="sheet folder-body">
+        <div class="work-shot">
+          <div class="tape"></div>
+          <figure class="polaroid">
+            <span class="staple"></span>
+            <img src="https://heyewuyue2025.github.io/work-opensem.jpg" alt="OpenSEM" loading="lazy" />
+            <figcaption>OpenSEM · 2025</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>OpenSEM：社科结构方程建模平台</h3>
+          <div class="meta">表单化建模 / semopy · lavaan / APA 导出 / FastAPI · Vue · Docker</div>
+          <p>OpenSEM 面向社科研究者，能够把复杂的结构方程模型分析转化为“数据导入、表单建模、统计估算、结果解读与导出”的可复核流程。它的核心是用结构化表单生成可计算、可追踪、可导出的 SEM 分析。</p>
+          <div class="proc"><b>PROCESS</b><br/>项目围绕“让论文焦虑型研究生在一周内独立完成一次 SEM 分析”的北极星指标展开，设计了变量池预览、缺失值提示、CFA/路径模型表单、拟合度仪表盘、Bootstrap 中介检验、lavaan 语法导出和 APA 三线表导出等模块。</div>
+          <div class="proc"><b>OUTPUT</b><br/>原型覆盖上传数据、配置潜变量与路径关系、生成统计语法、估算模型、解释拟合指标并导出 xlsx/docx/语法文本的主流程；同时提供 strict/lite 两种运行口径。</div>
+          <div class="tech"><span class="tag">表单化建模</span><span class="tag">semopy / lavaan</span><span class="tag">APA 导出</span><span class="tag">FastAPI</span><span class="tag">Vue</span><span class="tag">Docker</span></div>
+          <a class="gh-link" href="https://github.com/heyewuyue2025/OpenSEM" target="_blank" rel="noopener">GitHub · heyewuyue2025/OpenSEM ↗</a>
+        </div>
+        <div class="stamp award-stamp">FILED<br/>2025</div>
+      </div>
+    </article>
+
+    <article class="folder">
+      <div class="folder-tab"><b>AI-2</b>AI Agent / 企业运营 OS / Harness</div>
+      <div class="sheet folder-body">
+        <div class="work-shot">
+          <div class="tape"></div>
+          <figure class="polaroid">
+            <span class="staple"></span>
+            <img src="https://heyewuyue2025.github.io/work-operai.jpg" alt="OperAI" loading="lazy" />
+            <figcaption>OperAI · 2025</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>OperAI：全域运营智能体集群</h3>
+          <div class="meta">10 个岗位 Agent / 52 个 Skill / Harness 编排 / Verify Gate</div>
+          <p>OperAI 是一套面向企业运营团队的智能操作系统。它把内容运营、用户运营、活动运营、渠道运营、流量投放、市场策略、产品运营、社群运营、交易运营和数据运营拆成十个有岗位逻辑的 Agent，共享同一套数据基座。</p>
+          <div class="proc"><b>PROCESS</b><br/>作为项目负责人，我参与完成产品定位、PRD、功能架构、演示路径和决赛交付材料设计；D-Agent 作为统一数据基座，各职能 Agent 面向具体岗位产出策略、内容、预算、排期、用户分层和复盘报告，Verify Gate 负责证据链、风险提示与可交付性检查。</div>
+          <div class="proc"><b>OUTPUT</b><br/>当前版本包含 8 个职能入口、10 个运营智能体、52 个可组合 Skill 和一套 Harness 编排引擎，支持从任务输入、能力匹配、上下文传递、质量复核到方案导出的端到端运营交付。项目已晋级“第四届 AI 与未来媒体创新大赛”决赛。</div>
+          <div class="tech"><span class="tag">10 个岗位 Agent</span><span class="tag">52 个 Skill</span><span class="tag">Harness 编排</span><span class="tag">Verify Gate</span><span class="tag">行业规则 Pack</span></div>
+          <a class="gh-link" href="https://github.com/heyewuyue2025/OperAI" target="_blank" rel="noopener">GitHub · heyewuyue2025/OperAI ↗</a>
+        </div>
+        <div class="stamp award-stamp" style="color:var(--rust)">决赛入围<br/>FINALIST</div>
+      </div>
+    </article>
+
+    <article class="folder">
+      <div class="folder-tab"><b>AI-3</b>数据新闻 / 生态叙事 / D3 交互可视化</div>
+      <div class="sheet folder-body">
+        <div class="work-shot">
+          <div class="tape"></div>
+          <figure class="polaroid">
+            <span class="staple"></span>
+            <img src="https://heyewuyue2025.github.io/work-onewushengling.png" alt="One物生灵" loading="lazy" />
+            <figcaption>One物生灵 · 2025</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>One物生灵</h3>
+          <div class="meta">五幕滚动叙事 / 四套科学数据集 / LPI · IUCN · Palmer</div>
+          <p>面向关注生态议题的公众读者、数据新闻从业者和科学传播者，把四套生物多样性数据集转化为五幕滚动叙事。它的核心不是堆砌图表，而是让读者在滚动过程中，从宏观指数一步步走到微观体征。</p>
+          <div class="proc"><b>PROCESS</b><br/>围绕“让非专业读者在五分钟内建立起对生物多样性危机的体感”的叙事目标，设计五幕递进结构：全球种群指数、区域落差、极危物种个案、IUCN 保护等级光谱、企鹅健康体征；数据经 Python 清洗聚合为 JSON，D3.js 绑定四类图表，右侧叙事滚动时左侧图表同步切换。</div>
+          <div class="proc"><b>OUTPUT</b><br/>覆盖 29,625 条 LPI 监测记录、90 种极危物种档案、205 份 IUCN 动物数据和 3,430 只 Palmer 企鹅个体测量；包含五幕叙事、四类 D3 交互图表、物种中文卡片墙、区域坡度图和健康筛选器。</div>
+          <div class="tech"><span class="tag">五幕滚动叙事</span><span class="tag">D3.js</span><span class="tag">四套科学数据集</span><span class="tag">LPI / IUCN / Palmer</span><span class="tag">中文物种档案</span><span class="tag">零依赖静态站</span></div>
+          <a class="gh-link" href="https://github.com/heyewuyue2025/OneWuShengLing" target="_blank" rel="noopener">GitHub · heyewuyue2025/OneWuShengLing ↗</a>
+        </div>
+        <div class="stamp award-stamp">FILED<br/>2025</div>
+      </div>
+    </article>
+
+    <article class="folder">
+      <div class="folder-tab"><b>AI-4</b>AI Agent 评测 / 真实任务验证 / 产品体验反馈</div>
+      <div class="sheet folder-body">
+        <div class="work-shot">
+          <div class="tape"></div>
+          <figure class="polaroid">
+            <span class="staple"></span>
+            <img src="https://heyewuyue2025.github.io/work-neohuman.jpg" alt="NeoHuman" loading="lazy" />
+            <figcaption>NeoHuman · 2025</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>NeoHuman</h3>
+          <div class="meta">Beta Tester · MIT、JHU 等 / Manus · Genspark · ChatGPT Agent</div>
+          <p>作为 NeoHuman Beta Tester，使用多种 AI Agent 工具完成平台 challenge，覆盖金融、教育、内容、产品分析等真实任务场景，观察并验证 Agent 在信息检索、推理规划、结果产出和交付质量上的表现。</p>
+          <div class="proc"><b>PROCESS</b><br/>围绕任务拆解、提示词策略、工具调用链路和结果可复现性沉淀可复用的解题流程与测试用例，用来提升任务完成效率和答案稳定性。</div>
+          <div class="proc"><b>OUTPUT</b><br/>对 onboarding 流程、提交链路、排行榜和社区协作等关键节点进行体验走查，输出包含复现步骤、影响范围和优先级的结构化反馈，帮助降低产品使用门槛并推动后续迭代。</div>
+          <div class="tech"><span class="tag">Manus</span><span class="tag">Genspark</span><span class="tag">ChatGPT Agent</span><span class="tag">任务拆解</span><span class="tag">测试用例</span><span class="tag">结构化反馈</span></div>
+          <a class="gh-link" href="https://neo-human.ai/" target="_blank" rel="noopener">产品链接 · neo-human.ai ↗</a>
+        </div>
+        <div class="stamp award-stamp" style="color:var(--blue)">BETA TESTER<br/>MIT · JHU</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section class="section" id="publications">
+    <div class="sec-head">
+      <div class="sec-title"><span>发</span><span>表</span><span>与</span><span>写</span><span>作</span></div>
+      <div class="sec-side">
+        <div class="stamp sec-stamp">CLIPPINGS · 11</div>
+        <div class="barcode"><i></i><span>ARCH-2026-11</span></div>
+      </div>
+    </div>
+    <div class="filter-row" role="group" aria-label="筛选发表类型">
+      <button class="on" data-filter="All" type="button">All</button>
+      <button data-filter="Journal" type="button">期刊</button>
+      <button data-filter="Conference" type="button">会议</button>
+      <button data-filter="Report" type="button">报告</button>
+      <button data-filter="Translation" type="button">翻译</button>
+      <button data-filter="Essay" type="button">随笔</button>
+    </div>
+
+    <div class="pub-list">
+    <article class="sheet clipping" data-type="Conference">
+      <div class="date"><span class="pno">NO.01</span>2026.06</div>
+        <div class="back-src" style="display:none"><span class="bno">NO.01 · 会议</span><span class="btitle">视障游戏这篇文章最被肯定的一次！</span><span class="bvenue">ICA2026 北京区域分会｜北京 · 会议</span><span class="bnote">Top Paper Award</span></div>
+      <div>
+        <h4><span class="dead-title">“视线之外”：视障玩家电子游戏实践中的技术盗猎与可见性生产</span></h4>
+        <div class="venue">ICA2026 北京区域分会｜北京 · 会议</div>
+        <small class="note">Top Paper Award</small>
+      </div>
+      <div class="stamp award-ring">TOP PAPER<br/>AWARD</div>
+    </article>
+
+    <article class="sheet clipping" data-type="Translation">
+      <div class="date"><span class="pno">NO.02</span>2026.05</div>
+        <div class="back-src" style="display:none"><span class="bno">NO.02 · 翻译</span><span class="btitle">国际头部具身智能企业的发展现状</span><span class="bvenue">Z Potentials · 翻译</span><span class="bnote">翻译文章</span></div>
+      <div>
+        <h4><a href="https://mp.weixin.qq.com/s/xRumtB64AM6BzKQBedT8CA" target="_blank" rel="noopener">深度｜跟着 Figure 创始人参观机器人工厂：通往 AGI 的最后一块拼图，是让 AI 触碰真实世界</a></h4>
+        <div class="venue">Z Potentials · 翻译</div>
+        <small class="note">翻译文章</small>
+      </div>
+    </article>
+
+    <article class="sheet clipping" data-type="Translation">
+      <div class="date"><span class="pno">NO.03</span>2026.04</div>
+        <div class="back-src" style="display:none"><span class="bno">NO.03 · 翻译</span><span class="btitle">AS4S的前一刻</span><span class="bvenue">Z Potentials · 翻译</span><span class="bnote">翻译文章</span></div>
+      <div>
+        <h4><a href="https://mp.weixin.qq.com/s/xYyMzAMHla4LHaYU546vwA" target="_blank" rel="noopener">深度｜谷歌 DeepMind CEO：AI 最好的用途，是改善人类健康；把 AI 当作一种工具，帮助我们理解现实世界的本质</a></h4>
+        <div class="venue">Z Potentials · 翻译</div>
+        <small class="note">翻译文章</small>
+      </div>
+    </article>
+
+    <article class="sheet clipping" data-type="Journal">
+      <div class="date"><span class="pno">NO.04</span>2026.01.15</div>
+        <div class="back-src" style="display:none"><span class="bno">NO.04 · 期刊</span><span class="btitle">一篇普刊，凑数的。</span><span class="bvenue">现代视听 · 期刊</span><span class="bnote">期刊论文</span></div>
+      <div>
+        <h4><a href="https://cfffgc1d129f57bb244a4sxfkqq5xfq5fq6o0bfgfy.eds.tju.edu.cn/kcms2/article/abstract?v=yAka2kXFwSR_LGGZvDErUSY0IB7aRIw_CP_MoN48LyTHvRmmf0FoVyzyJobHaTh25tUHG4ij8utI59VezIiOFCEsIKaKNsea6asBVTwR8R-9kBlWBS2rBT2ooghFu7ltE8Isf9UfQyhTg48hHC0rcGE-k0DkNTOZLl58KOB4guqT78yBsL8MA==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noopener">系统性嵌入：2025 年人工智能传播行业应用特征与趋势</a></h4>
+        <div class="venue">现代视听 · 期刊</div>
+        <small class="note">期刊论文</small>
+      </div>
+    </article>
+
+    <article class="sheet clipping" data-type="Journal">
+      <div class="date"><span class="pno">NO.05</span>2025.11.05</div>
+        <div class="back-src" style="display:none"><span class="bno">NO.05 · 期刊</span><span class="btitle">本科时代最好的paper！</span><span class="bvenue">出版发行研究 · 期刊</span><span class="bnote">期刊论文</span></div>
+      <div>
+        <h4><a href="https://cfffgc1d129f57bb244a4sxfkqq5xfq5fq6o0bfgfy.eds.tju.edu.cn/kcms2/article/abstract?v=yAka2kXFwSQlsjziHc_nqJlPhHKdaKSMeKCZpD8XlGJaM6vQWWmQuUaKIFJG-audmVE_f6ApTITdRBmM6aORUa0Y6rYXcIk_3CK5SWa5SxZR8HlM4U-2FbREfeEAIfqQs6JQL7VPtJJ9KUpgSK1BXfDF3aAiAJXxKq4WDx07N0I3MGgrvfcsXA==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noopener">未见之见：视障者数字阅读界面的网络联结及秩序协商</a></h4>
+        <div class="venue">出版发行研究 · 期刊</div>
+        <small class="note">期刊论文</small>
+      </div>
+    </article>
+
+    <article class="sheet clipping" data-type="Conference">
+      <div class="date"><span class="pno">NO.06</span>2025.09</div>
+        <div class="back-src" style="display:none"><span class="bno">NO.06 · 会议</span><span class="btitle">给了800r的会议</span><span class="bvenue">第六届“2050 学子论坛”｜北京 · 会议</span><span class="bnote">一等奖</span></div>
+      <div>
+        <h4><span class="dead-title">“视线之外”：视障玩家电子游戏实践中的技术盗猎与可见性生产</span></h4>
+        <div class="venue">第六届“2050 学子论坛”｜北京 · 会议</div>
+        <small class="note">一等奖</small>
+      </div>
+      <div class="stamp award-ring">一等奖<br/>FIRST PRIZE</div>
+    </article>
+
+    <article class="sheet clipping" data-type="Essay">
+      <div class="date"><span class="pno">NO.07</span>2025.07</div>
+        <div class="back-src" style="display:none"><span class="bno">NO.07 · 随笔</span><span class="btitle">一些碎碎念</span><span class="bvenue">个人随笔 · 随笔</span><span class="bnote">小红书随笔</span></div>
+      <div>
+        <h4><a href="https://www.xiaohongshu.com/explore/6863cb95000000002001bd8f?xsec_token=ABsid_auxfNSC3yb3TBPQ-Ecn0_Zjho6ic0tDdpmfzgiU=&amp;xsec_source=pc_user" target="_blank" rel="noopener">我在七月，我在上海</a></h4>
+        <div class="venue">个人随笔 · 随笔</div>
+        <small class="note">小红书随笔</small>
+      </div>
+    </article>
+
+    <article class="sheet clipping" data-type="Conference">
+      <div class="date"><span class="pno">NO.08</span>2025.06</div>
+        <div class="back-src" style="display:none"><span class="bno">NO.08 · 会议</span><span class="btitle">视障游戏研究的第一次会议</span><span class="bvenue">首届中国游戏与电竞研究年会｜北京 · 会议</span><span class="bnote">论文录用与参会</span></div>
+      <div>
+        <h4><span class="dead-title">“视线之外”：视障玩家电子游戏实践中的技术盗猎与可见性生产</span></h4>
+        <div class="venue">首届中国游戏与电竞研究年会｜北京 · 会议</div>
+        <small class="note">论文录用与参会</small>
+      </div>
+    </article>
+
+    <article class="sheet clipping" data-type="Report">
+      <div class="date"><span class="pno">NO.09</span>2024.12</div>
+        <div class="back-src" style="display:none"><span class="bno">NO.09 · 报告</span><span class="btitle">离职之前的作业，from遥远的百模大战时代</span><span class="bvenue">行业研究报告 · 报告</span><span class="bnote">大模型产业发展研报</span></div>
+      <div>
+        <h4><span class="dead-title">大模型产业发展研报_2024.12_For应用技术组 TL&amp;相关 HRVP</span></h4>
+        <div class="venue">行业研究报告 · 报告</div>
+        <small class="note">大模型产业发展研报</small>
+      </div>
+    </article>
+
+    <article class="sheet clipping" data-type="Journal">
+      <div class="date"><span class="pno">NO.10</span>2024.03.25</div>
+        <div class="back-src" style="display:none"><span class="bno">NO.10 · 期刊</span><span class="btitle">学术研究开端</span><span class="bvenue">传媒 · 期刊</span><span class="bnote">期刊论文</span></div>
+      <div>
+        <h4><a href="https://cfffgc1d129f57bb244a4sxfkqq5xfq5fq6o0bfgfy.eds.tju.edu.cn/kcms2/article/abstract?v=yAka2kXFwST6bdai8ZQ_n3agDK4IjTedJNRiDJNZj27DjSFOtXVFpnJcH5dHYO7QYNK_Ub3LNodi4ltzfkfnzzz0p9m6TIB9eVqS7aUHBaQwLOkudO2DRmGMxj6k3U6ja9ZAgNU6Z6CzGxjKjxTywba_Xazazb6TTEuVy6CEOrzuNeMGOTpgg==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noopener">中国特色新型智库对外数字传播：发展现状与实践策略</a></h4>
+        <div class="venue">传媒 · 期刊</div>
+        <small class="note">期刊论文</small>
+      </div>
+    </article>
+
+    <article class="sheet clipping" data-type="Conference">
+      <div class="date"><span class="pno">NO.11</span>2023.11</div>
+        <div class="back-src" style="display:none"><span class="bno">NO.11 · 会议</span><span class="btitle">学术会议开端</span><span class="bvenue">智能传播与健康治理国际学术研讨会｜武汉 · 会议</span><span class="bnote">Best Paper Award</span></div>
+      <div>
+        <h4><span class="dead-title">“未见之见”：视障者数字界面的社会网络生成及技术秩序</span></h4>
+        <div class="venue">智能传播与健康治理国际学术研讨会｜武汉 · 会议</div>
+        <small class="note">Best Paper Award</small>
+      </div>
+      <div class="stamp award-ring">BEST PAPER<br/>AWARD</div>
+    </article>
+    </div>
+
+    <button class="text-button pub-expand" id="pubExpand" type="button">展开全部 11 条</button>
+  </section>
+
+  <!-- NOW -->
+  <section class="section" id="news">
+    <div class="sec-head">
+      <div class="sec-title"><span>近</span><span>期</span><span>动</span><span>态</span></div>
+      <div class="sec-side">
+        <div class="stamp sec-stamp">FOCUS · 3</div>
+        <div class="barcode"><i></i><span>NOW-003</span></div>
+      </div>
+    </div>
+    <div class="now-grid">
+      <div class="sheet index-card"><div class="tape"></div><div class="paperclip"></div><div class="dogear"></div>
+        <div class="no">NOW 01 · 字节跳动3.0</div><h4>又开始新的实习啦！</h4>
+        <p>自2026年12月开始，在字节跳动-Seed-Product部门从事战略分析方向的工作，trans from GBS-CNOB-PSO。</p>
+      </div>
+      <div class="sheet index-card"><div class="tape"></div><div class="paperclip"></div><div class="dogear"></div>
+        <div class="no">NOW 02 · AI Prototyping</div><h4>审美积累中</h4>
+        <p>持续性在做一些好玩儿的有趣的实用的，且有审美的东西出来！</p>
+      </div>
+      <div class="sheet index-card"><div class="tape"></div><div class="paperclip"></div><div class="dogear"></div>
+        <div class="no">NOW 03 · 小红书</div><h4>逃离月更博主从我做起</h4>
+        <p>快点更新！快点更新！快点更新！</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSONAL -->
+  <section class="section" id="personal">
+    <div class="sec-head">
+      <div class="sec-title"><span>个</span><span>人</span><span>碎</span><span>片</span></div>
+    </div>
+    <div class="personal-grid">
+      <div class="sheet fragment" style="--r:-1.4deg">
+        <h4>🏃 中长跑 runner</h4>
+        <span class="race-bib">5km PB 23:09</span><br/>
+        <span class="race-bib">10km PB 56:19</span>
+        <p style="margin-top:8px">半马/全马等待报名成功一次！</p>
+      </div>
+      <div class="sheet fragment" style="--r:1.1deg">
+        <h4>🧗 徒步小驴</h4>
+        <p>百望山、凤凰岭、舞彩浅山、雁栖湖大环线、虞山小鹰线、穹窿山环线、灵白线……</p>
+      </div>
+      <div class="sheet fragment" style="--r:-1deg">
+        <h4>📖 杂食向阅读爱好者</h4>
+        <p>文史哲科艺各个 topic 持续广泛吸收中。非常欢迎你来找我聊一切人文社科领域的话题。应该不会扫你的兴！</p>
+      </div>
+      <div class="sheet fragment" style="--r:1.4deg">
+        <h4>🎮 一些 gaming</h4>
+        <p>LOL、炉石传说、WOW、RDR、GTA、塞尔达、刺客信条、古墓丽影、文明……以及伟大的燕云十六声！</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="big">New experience and new feeling in everyday.</div>
+    <div class="footer-row">
+      <p class="closing-quote"><span class="zh">树上的叶子，叶叶不同。花开花落，草木枯荣，日日不同。</span></p>
+    </div>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var filterRow = document.querySelector('.filter-row');
+  var pubList = document.querySelector('.pub-list');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.clipping'));
+  var expandBtn = document.getElementById('pubExpand');
+  var current = 'All';
+  var expanded = false;
+  var DEFAULT_COUNT = 9;
+
+  /* Publications：把横条剪报原地重组为双面翻转档案卡（链接/文案/奖项章原样保留） */
+  var TYPE_LABEL = {Journal:'期刊', Conference:'会议', Report:'报告', Translation:'翻译', Essay:'随笔'};
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  items.forEach(function(it){
+    var dateEl = it.querySelector('.date');
+    var pno = '', dateText = '';
+    if(dateEl){
+      var p = dateEl.querySelector('.pno');
+      pno = p ? p.textContent.trim() : '';
+      dateText = (p ? dateEl.textContent.replace(p.textContent, '') : dateEl.textContent).trim();
+    }
+    var h4 = it.querySelector('h4');
+    var titleHtml = h4 ? h4.innerHTML : '';
+    var titleText = h4 ? h4.textContent.trim() : '';
+    var link = h4 ? h4.querySelector('a') : null;
+    var venueEl = it.querySelector('.venue');
+    var noteEl = it.querySelector('.note');
+    var awardEl = it.querySelector('.award-ring');
+    var type = it.dataset.type || '';
+    var kindLabel = TYPE_LABEL[type] || type;
+    var awardHtml = awardEl ? awardEl.outerHTML : '';
+    if(awardEl) it.classList.add('has-award');
+    var openHtml = link
+      ? '<a class="clip-open" href="' + esc(link.getAttribute('href')) + '" target="_blank" rel="noopener">阅读原文 ↗</a>'
+      : '<span class="clip-open is-off">暂无链接</span>';
+    /* 背面可独立文案：读取静态注入的 .back-src，缺省时回退为正面字段 */
+    var backSrc = it.querySelector('.back-src');
+    function backField(sel, fallback){
+      var node = backSrc ? backSrc.querySelector(sel) : null;
+      return node && node.textContent.trim() ? node.textContent.trim() : fallback;
+    }
+    var bNo = backField('.bno', pno + ' · ' + kindLabel);
+    var bTitle = backField('.btitle', titleText);
+    var bVenue = backField('.bvenue', venueEl ? venueEl.textContent.trim() : '');
+    var bNote = backField('.bnote', noteEl ? noteEl.textContent.trim() : '');
+    var inner = document.createElement('div');
+    inner.className = 'clip-inner';
+    inner.innerHTML =
+      '<div class="clip-face clip-front">' +
+        '<div class="clip-head"><span class="pno">' + esc(pno) + '</span><span class="date">' + esc(dateText) + '</span></div>' +
+        '<span class="clip-kind kind-' + esc(type) + '">' + esc(kindLabel) + '</span>' +
+        '<h4>' + titleHtml + '</h4>' +
+        '<div class="clip-rule"></div>' +
+        (venueEl ? '<div class="clip-venue">' + esc(venueEl.textContent.trim()) + '</div>' : '') +
+        (noteEl ? '<div class="clip-note">' + esc(noteEl.textContent.trim()) + '</div>' : '') +
+        awardHtml +
+      '</div>' +
+      '<div class="clip-face clip-back">' +
+        '<div class="back-top"><span class="back-kicker">ARCHIVE</span><span class="back-no">' + esc(bNo) + '</span></div>' +
+        '<h4>' + esc(bTitle) + '</h4>' +
+        (bVenue ? '<div class="back-venue">' + esc(bVenue) + '</div>' : '') +
+        (bNote ? '<div class="back-note">' + esc(bNote) + '</div>' : '') +
+        '<div class="back-spacer"></div>' +
+        openHtml +
+      '</div>';
+    it.innerHTML = '';
+    it.appendChild(inner);
+  });
+  /* 触屏/无悬停设备：点卡片空白处翻面；精确指针设备交给 CSS hover。点链接不拦截 */
+  items.forEach(function(it){
+    it.addEventListener('click', function(e){
+      if(e.target.closest('a')) return;
+      if(window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+      it.classList.toggle('flipped');
+    });
+  });
+
+  function apply(){
+    items.forEach(function(it){
+      var ok = current === 'All' || it.dataset.type === current;
+      it.style.display = ok ? '' : 'none';
+    });
+    if(current === 'All'){
+      items.forEach(function(it, i){
+        it.style.display = (expanded || i < DEFAULT_COUNT) ? '' : 'none';
+      });
+      expandBtn.style.display = items.length > DEFAULT_COUNT ? '' : 'none';
+      expandBtn.textContent = expanded ? '收起' : '展开全部 ' + items.length + ' 条';
+    } else {
+      expandBtn.style.display = 'none';
+    }
+    var visibleCount = items.filter(function(it){ return it.style.display !== 'none'; }).length;
+    pubList.dataset.n = visibleCount;
+  }
+  filterRow.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-filter]');
+    if(!btn) return;
+    current = btn.dataset.filter;
+    expanded = false;
+    filterRow.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b === btn); });
+    apply();
+  });
+  expandBtn.addEventListener('click', function(){
+    expanded = !expanded;
+    apply();
+  });
+  apply();
+
+  /* 聚光灯：为纸张类卡片挂上跟随指针的光 */
+  var spots = document.querySelectorAll('.bio-card,.folder-body,.index-card,.fragment,.polaroid,.portrait-card');
+  spots.forEach(function(el){ el.classList.add('spot'); });
+  document.addEventListener('pointermove', function(e){
+    var el = e.target.closest ? e.target.closest('.spot') : null;
+    if(!el) return;
+    var r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, {passive:true});
+  document.addEventListener('pointerout', function(e){
+    var el = e.target.closest ? e.target.closest('.spot') : null;
+    if(!el || (e.relatedTarget && el.contains(e.relatedTarget))) return;
+    el.style.setProperty('--mx', '50%');
+    el.style.setProperty('--my', '28%');
+  });
+
+  /* 作品图：点击查看高清原图灯箱 */
+  var lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.setAttribute('role', 'dialog');
+  lb.setAttribute('aria-modal', 'true');
+  lb.innerHTML = '<button class="lb-close" type="button" aria-label="关闭">×</button>' +
+                '<img alt="作品截图大图" /><div class="lb-cap"></div>';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('.lb-cap'), lbClose = lb.querySelector('.lb-close');
+  var lastFocus = null;
+  function openLightbox(img){
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    lbImg.src = img.src;
+    lbImg.alt = img.alt || '';
+    lbCap.textContent = cap ? cap.textContent.trim() : '';
+    lastFocus = document.activeElement;
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+  function closeLightbox(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('.work-shot img').forEach(function(img){
+    var polaroid = img.closest('.polaroid');
+    if(polaroid && !polaroid.querySelector('.zoom-hint')){
+      var hint = document.createElement('span');
+      hint.className = 'zoom-hint';
+      hint.textContent = '查看原图';
+      polaroid.appendChild(hint);
+    }
+    img.addEventListener('click', function(){ openLightbox(img); });
+  });
+  lb.addEventListener('click', function(e){
+    if(e.target === lb || e.target === lbClose) closeLightbox();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+  });
+})();
+</script>
+</body>
 </html>
