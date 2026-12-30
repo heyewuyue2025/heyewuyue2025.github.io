@@ -3,15 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-<meta name="description" content="刘彦成的个人学术主页与 AI 作品档案，关注 AI 作品、传播研究、数据新闻、视觉叙事、法律与技术。" />
-<meta name="theme-color" content="#fbf7ed" />
-<title>刘彦成 Ryan Liu｜AI Works & Research</title>
+<title>Ryan's Field · 垃圾拼贴金丝雀</title>
+<link rel="preload" href="/fonts/sumei.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/ruishou.woff2" as="font" type="font/woff2" crossorigin />
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
-@font-face{font-family:'RyanGill';src:url('https://heyewuyue2025.github.io/fonts/gill-sans-regular.ttf') format('truetype')}
-@font-face{font-family:'RyanSumei';src:url('https://heyewuyue2025.github.io/fonts/laolao-sumei.ttf') format('truetype');font-weight:400 700}
-@font-face{font-family:'RyanRuishou';src:url('https://heyewuyue2025.github.io/fonts/hanyi-ruishou.ttf') format('truetype');font-weight:400 700}
+@font-face{font-family:'RyanGill';src:url('/fonts/gill.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'RyanSumei';src:url('/fonts/sumei.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'RyanRuishou';src:url('/fonts/ruishou.woff2') format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'RyanMono';src:url('/fonts/mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'RyanMono';src:url('/fonts/mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'RyanMono';src:url('/fonts/mono-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'RyanScript';src:url('/fonts/script.woff2') format('woff2');font-weight:600 700;font-style:italic;font-display:swap}
 
 :root{
   --paper:#f2e9d4;
@@ -24,11 +26,11 @@
   --rust:#a34a32;
   --blue:#315d92;
   --pink:#d96a92;
-  --sans:'RyanGill','RyanSumei','Noto Sans SC',sans-serif;
-  --serif:'RyanSumei','Noto Serif SC',serif;
-  --display:'RyanRuishou','Noto Serif SC',serif;
-  --script:'Cormorant Garamond',Georgia,serif;
-  --mono:'IBM Plex Mono',monospace;
+  --sans:'RyanGill','RyanSumei','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  --serif:'RyanSumei','Songti SC','STSong','SimSun',serif;
+  --display:'RyanRuishou','Songti SC','STSong','SimSun',serif;
+  --script:'RyanScript',Georgia,'Songti SC','STSong',serif;
+  --mono:'RyanMono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
