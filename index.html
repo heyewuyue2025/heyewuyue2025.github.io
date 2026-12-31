@@ -7,6 +7,26 @@
 <meta name="description" content="刘彦成的个人学术主页与 AI 作品档案，关注 AI 作品、传播研究、数据新闻、视觉叙事、法律与技术。" />
 <meta name="theme-color" content="#fbf7ed" />
 <title>刘彦成 Ryan Liu｜AI Works & Research</title>
+<script>
+/* 每次整页打开/刷新都从顶部开始：关闭浏览器滚动位置恢复（Chrome 默认 auto 会还原到上次底部），
+   并在解析早期清除 URL hash，阻止浏览器按 #personal 等锚点自动定位（页内点击导航不触发整页加载，平滑跳转不受影响）。
+   浏览器后退（bfcache）保留原位置；代价：外部带 # 的分享链接打开时也在顶部。 */
+(function () {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  function instantTop() {
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+    catch (err) { window.scrollTo(0, 0); }
+  }
+  instantTop();
+  document.addEventListener('DOMContentLoaded', instantTop);
+  window.addEventListener('load', function () {
+    instantTop();
+    requestAnimationFrame(instantTop);
+  });
+  window.addEventListener('pageshow', function (e) { if (!e.persisted) instantTop(); });
+})();
+</script>
 <link rel="preload" href="/fonts/sumei.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/ruishou.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" as="image" href="https://heyewuyue2025.github.io/avatar-liu-yancheng.webp" />
